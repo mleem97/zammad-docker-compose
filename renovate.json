@@ -1,0 +1,149 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "forkProcessing": "enabled",
+  "timezone": "Europe/Berlin",
+  "dependencyDashboard": true,
+  "platformAutomerge": false,
+  "automerge": false,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "ignoreTests": false,
+  "rebaseWhen": "behind-base-branch",
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "enabledManagers": [
+    "custom.regex",
+    "docker-compose",
+    "github-actions"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^docker-compose\\.yml$/"
+      ],
+      "matchStrings": [
+        "VERSION:-(?<currentValue>[0-9][0-9A-Za-z.\\-]*)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\\}"
+      ],
+      "depNameTemplate": "ghcr.io/zammad/zammad",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<build>\\d{4})$",
+      "autoReplaceStringTemplate": "VERSION:-{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}}"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^docker-compose\\.yml$/"
+      ],
+      "matchStrings": [
+        "ELASTICSEARCH_VERSION:-(?<currentValue>[0-9][0-9A-Za-z.\\-]*)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\\}"
+      ],
+      "depNameTemplate": "elasticsearch",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "ELASTICSEARCH_VERSION:-{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}}"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^docker-compose\\.yml$/"
+      ],
+      "matchStrings": [
+        "MEMCACHE_VERSION:-(?<currentValue>[0-9][0-9A-Za-z.\\-]*)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\\}"
+      ],
+      "depNameTemplate": "memcached",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "MEMCACHE_VERSION:-{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}}"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^docker-compose\\.yml$/"
+      ],
+      "matchStrings": [
+        "POSTGRES_VERSION:-(?<currentValue>[0-9][0-9A-Za-z.\\-]*)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\\}"
+      ],
+      "depNameTemplate": "postgres",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "POSTGRES_VERSION:-{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}}"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^docker-compose\\.yml$/"
+      ],
+      "matchStrings": [
+        "REDIS_VERSION:-(?<currentValue>[0-9][0-9A-Za-z.\\-]*)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\\}"
+      ],
+      "depNameTemplate": "redis",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "REDIS_VERSION:-{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}}"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "pinDigests": true
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchPackageNames": [
+        "postgres",
+        "docker.io/library/postgres"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": true
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "pinDigest"
+      ],
+      "automerge": false
+    },
+    {
+      "matchManagers": [
+        "docker-compose",
+        "github-actions"
+      ],
+      "automerge": false
+    }
+  ]
+}

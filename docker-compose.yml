@@ -104,7 +104,7 @@ x-shared:
       LETSENCRYPT_HOST:
       LETSENCRYPT_EMAIL:
 
-    image: ${IMAGE_REPO:-ghcr.io/zammad/zammad}:${VERSION:-latest}
+    image: ${IMAGE_REPO:-ghcr.io/zammad/zammad}:${VERSION:-7.2.3-0015}
     pull_policy: always
     init: true
     restart: ${RESTART:-always}
@@ -147,7 +147,7 @@ services:
 
   zammad-memcached:
     command: memcached -m 256M
-    image: memcached:${MEMCACHE_VERSION:-alpine}
+    image: memcached:${MEMCACHE_VERSION:-1.6.45-alpine}
     pull_policy: always
     restart: ${RESTART:-always}
     healthcheck:
@@ -198,7 +198,7 @@ services:
       ZAMMAD_DB: ${POSTGRES_DB:-zammad_production}
       ZAMMAD_DB_USER: ${POSTGRES_USER:-zammad}
       ZAMMAD_DB_PASS: ${POSTGRES_PASS:-zammad}
-    image: postgres:${POSTGRES_VERSION:-17-alpine}
+    image: postgres:${POSTGRES_VERSION:-17.12-alpine}
     pull_policy: always
     restart: ${RESTART:-always}
     volumes:
@@ -242,7 +242,7 @@ services:
       retries: 3
 
   zammad-redis:
-    image: redis:${REDIS_VERSION:-latest}
+    image: redis:${REDIS_VERSION:-8.10.3-alpine}
     pull_policy: always
     restart: ${RESTART:-always}
     volumes:

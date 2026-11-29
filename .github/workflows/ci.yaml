@@ -66,4 +66,7 @@ jobs:
         run: .github/tests/setup/${{ matrix.module }}.sh
 
       - name: Run tests
+        env:
+          # Coolify exposes nginx internally; only explicit proxy scenarios bind host ports.
+          DISABLE_EXTERNAL_TESTS: ${{ matrix.module == 'default' && '1' || '' }}
         run: .github/tests/${{ matrix.module }}.sh
