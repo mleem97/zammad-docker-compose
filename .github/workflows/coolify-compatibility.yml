@@ -2,9 +2,8 @@
 name: Coolify compatibility
 on:
   pull_request:
-    branches: [master]
   push:
-    branches: [master]
+    branches: [master, main]
   workflow_dispatch:
   schedule:
     - cron: '17 3 * * *'
