@@ -38,7 +38,7 @@ class MergePolicy(unittest.TestCase):
             def commit(text):
                 compose.write_text(text, encoding="utf-8")
                 git("add", "docker-compose.yml")
-                git("commit", "-qm", "fixture")
+                git("commit", "--allow-empty", "-qm", "fixture")
                 return git("rev-parse", "HEAD")
 
             base = commit(BASE)
