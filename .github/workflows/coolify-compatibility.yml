@@ -24,6 +24,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Test upstream merge policy
+        run: python3 .github/tests/test-upstream-merge.py
       - name: Validate deployment contract
         run: |
           docker compose config --format json > /tmp/zammad-compose.json
@@ -34,6 +36,15 @@ jobs:
           s = c['services']
           assert all(not x.get('ports') for x in s.values()), 'No host ports in Coolify stack'
           assert s['zammad-nginx'].get('expose'), 'nginx needs an internal port'
+          assert str(s['zammad-nginx']['expose'][0]) == '8080'
+          env = s['zammad-railsserver']['environment']
+          assert env['NGINX_SERVER_SCHEME'] == 'https'
+          assert env['ZAMMAD_HTTP_TYPE'] == 'https'
+          assert env['ELASTICSEARCH_ENABLED'] == 'true'
+          assert env['ELASTICSEARCH_HOST'] == 'zammad-elasticsearch'
+          assert env['ELASTICSEARCH_SCHEMA'] == 'http'
+          assert str(env['ELASTICSEARCH_PORT']) == '9200'
+          assert s['zammad-postgresql']['image'].startswith('postgres:17.'), 'PostgreSQL major migration requires explicit policy update'
           zammad = ['backup', 'init', 'nginx', 'railsserver', 'scheduler', 'websocket']
           assert len({s['zammad-' + n]['image'] for n in zammad}) == 1
           assert all(x.get('pull_policy') == 'always' for x in s.values())

@@ -36,6 +36,7 @@ owned=(
   .github/scripts/sync-upstream.sh
   .github/scripts/merge-compose-versions.py
   .github/tests/coolify-upgrade.sh
+  .github/tests/test-upstream-merge.py
   .github/workflows/updatecli.yaml
   .github/dependabot.yml
 )
@@ -63,4 +64,4 @@ git commit -m "chore(upstream): synchronize official Zammad Compose" -m "Upstrea
 git push origin "HEAD:refs/heads/$branch"
 gh pr create --base "$BASE_BRANCH" --head "$branch" \
   --title "chore(upstream): synchronize Zammad Compose" \
-  --body "Official upstream commit: $upstream. Fork-owned automation and Renovate image pins preserved. Review all changes and require successful CI before merging. No direct production deployment."
+  --body "Official upstream commit: $upstream. Fork-owned automation and Renovate image pins preserved. Review all changes and require successful CI before merging with a merge commit (not squash or rebase). No direct production deployment."
